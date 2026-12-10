@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Free student calculators for Pakistan: CGPA calculator, GPA calculator on the HEC grade scale, marks percentage calculator, MDCAT & ECAT aggregate calculator, and percentage to CGPA converter. Instant results, no sign-up." />
+    <meta name="google-site-verification" content="JkXN_n0AExw3pQzMD-BVV7hCMzWJOyfy3UOcF5wl420" />
+    <link rel="icon" href="data:," />
+    <title>CGPA Calculator Pakistan — GPA, MDCAT & ECAT Aggregate, Percentage Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #e9eef2;
+        --ink: #14202b;
+        --ink-soft: #43536a;
+        --line: #d3dce4;
+        --accent: #0b6e4f;
+        --accent-strong: #085c41;
+        --accent-soft: #e2f2ea;
+        --gold: #b07d10;
+        --gold-soft: #faf0d7;
+        --result-bg: #0e2a3f;
+        --result-ink: #ffffff;
+        --result-soft: #9fc3dd;
+        --danger: #b3261e;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(20,32,43,.06), 0 8px 24px rgba(20,32,43,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16202a;
+          --surface-2: #1d2a37;
+          --ink: #e8eef3;
+          --ink-soft: #a7b6c4;
+          --line: #2c3d4e;
+          --accent: #3ecf9b;
+          --accent-strong: #5edcae;
+          --accent-soft: #123528;
+          --gold: #e0aa3e;
+          --gold-soft: #33270e;
+          --result-bg: #0a1e30;
+          --result-ink: #ffffff;
+          --result-soft: #8fb8d4;
+          --danger: #f08a84;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", "Public Sans", sans-serif; line-height: 1.15; margin: 0; }
+      a { color: var(--accent-strong); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- top nav ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar .wrap { display: flex; align-items: center; gap: 14px; min-height: 56px; }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.02rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .topnav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+      .topnav::-webkit-scrollbar { display: none; }
+      .topnav a {
+        color: var(--ink-soft); text-decoration: none; font-size: .9rem; font-weight: 600;
+        padding: 10px 11px; border-radius: 8px; white-space: nowrap;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: var(--ink); background: var(--surface-2); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero h1 { font-size: clamp(1.9rem, 5.2vw, 3rem); font-weight: 800; letter-spacing: -.02em; max-width: 16em; }
+      .hero h1 em { font-style: normal; color: var(--accent); }
+      .hero p { color: var(--ink-soft); font-size: 1.06rem; max-width: 38em; margin: 14px 0 0; }
+      .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 28px 0 6px; }
+      .tool-card {
+        display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+      }
+      .tool-card:hover, .tool-card:focus-visible { border-color: var(--accent); }
+      .tool-card .num { font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600; color: var(--accent); letter-spacing: .06em; }
+      .tool-card h3 { font-size: 1.05rem; font-weight: 700; margin: 8px 0 5px; }
+      .tool-card p { margin: 0; font-size: .88rem; color: var(--ink-soft); line-height: 1.45; }
+
+      /* ---------- ad slot ---------- */
+      .ad-slot {
+        margin: 30px auto; max-width: 1060px;
+        border: 1.5px dashed var(--line); border-radius: 10px;
+        min-height: 110px; display: flex; align-items: center; justify-content: center;
+        color: var(--ink-soft); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+        background: var(--surface);
+      }
+
+      /* ---------- tool sections ---------- */
+      section.tool { padding: 38px 0 6px; scroll-margin-top: 72px; }
+      .tool-head { max-width: 44em; }
+      .tool-head h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 800; letter-spacing: -.015em; }
+      .tool-head p { color: var(--ink-soft); margin: 10px 0 0; }
+      .calc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-top: 20px;
+      }
+      .rows { display: flex; flex-direction: column; gap: 10px; }
+      .row {
+        display: grid; gap: 8px; align-items: end;
+        background: var(--surface-2); border-radius: 10px; padding: 12px;
+      }
+      .row-cgpa { grid-template-columns: 1fr 1fr auto; }
+      .row-gpa  { grid-template-columns: 1.3fr 1fr .8fr auto; }
+      .row-agg  { grid-template-columns: 1fr 1fr; }
+      .field label { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px; }
+      .field input, .field select {
+        width: 100%; padding: 9px 11px; font: inherit; font-size: 1rem;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+      }
+      .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 9px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        padding: 10px 16px; min-height: 44px;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .btn-add { margin-top: 12px; color: var(--accent-strong); border-color: var(--accent); background: var(--accent-soft); }
+      .btn-remove {
+        min-height: 44px; min-width: 44px; padding: 0; font-size: 1.15rem; line-height: 1;
+        color: var(--danger); display: inline-flex; align-items: center; justify-content: center;
+      }
+      .result {
+        margin-top: 18px; background: var(--result-bg); color: var(--result-ink);
+        border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center;
+      }
+      .result .big { font-family: "IBM Plex Mono", monospace; font-size: 2.3rem; font-weight: 600; line-height: 1; }
+      .result .lbl { font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--result-soft); margin-bottom: 6px; }
+      .result .sub { font-size: .92rem; color: var(--result-soft); }
+      .result .sub strong { color: var(--result-ink); }
+      .breakdown { width: 100%; border-top: 1px solid rgba(255,255,255,.16); padding-top: 12px; display: grid; gap: 6px; font-size: .94rem; }
+      .breakdown div { display: flex; justify-content: space-between; gap: 12px; }
+      .breakdown .mono { font-family: "IBM Plex Mono", monospace; }
+      .hint { font-size: .86rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--danger); font-weight: 600; }
+
+      /* tabs (aggregate) */
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tab {
+        font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
+        padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #06231a; } }
+
+      /* two-input layouts */
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .pair .field { background: var(--surface-2); border-radius: 10px; padding: 12px; }
+      .swap-note { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 4px 0 0; }
+
+      /* ---------- guide ---------- */
+      .guide { margin-top: 26px; max-width: 46em; }
+      .guide h3 { font-size: 1.18rem; font-weight: 700; margin: 26px 0 8px; }
+      .guide h3:first-child { margin-top: 0; }
+      .guide p, .guide li { color: var(--ink-soft); }
+      .guide p { margin: 0 0 10px; }
+      .guide ul { margin: 0 0 10px; padding-left: 20px; }
+      .guide li { margin-bottom: 4px; }
+      .formula {
+        font-family: "IBM Plex Mono", monospace; font-size: .95rem;
+        background: var(--accent-soft); color: var(--ink);
+        border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; overflow-x: auto; white-space: nowrap;
+      }
+      .example {
+        background: var(--gold-soft); border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px;
+      }
+      .example p { color: var(--ink); margin: 0 0 6px; }
+      .example p:last-child { margin-bottom: 0; }
+      .example .mono { font-family: "IBM Plex Mono", monospace; font-size: .92rem; }
+      details.faq { border-top: 1px solid var(--line); }
+      details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+      details.faq summary { cursor: pointer; font-weight: 600; padding: 13px 2px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); font-weight: 700; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { padding: 0 2px 14px; margin: 0; }
+
+      /* ---------- tables ---------- */
+      .table-scroll { overflow-x: auto; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 10px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface); }
+      th, td { padding: 9px 13px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      th { background: var(--surface-2); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+      tr:last-child td { border-bottom: none; }
+      td.mono, th.mono { font-family: "IBM Plex Mono", monospace; }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--surface); }
+      footer .wrap { padding-top: 24px; padding-bottom: 30px; color: var(--ink-soft); font-size: .9rem; }
+      footer p { margin: 0 0 8px; max-width: 46em; }
+
+      @media (max-width: 620px) {
+        .row-gpa { grid-template-columns: 1fr 1fr auto; }
+        .row-gpa .field-name { grid-column: 1 / -1; }
+        .pair { grid-template-columns: 1fr; }
+        .calc { padding: 16px; }
+        .result .big { font-size: 1.9rem; }
+        .brand { font-size: .95rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top">Student<span>Calc</span> PK</a>
+        <nav class="topnav" aria-label="Calculators">
+          <a href="#cgpa">CGPA</a>
+          <a href="#gpa">GPA</a>
+          <a href="#percentage">Percentage</a>
+          <a href="#aggregate">Aggregate</a>
+          <a href="#converter">Converter</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap">
+        <div class="hero">
+          <h1>Student calculators for <em>Pakistan</em> — CGPA, GPA, percentage &amp; entry-test aggregate</h1>
+          <p>Five free tools that run instantly in your browser. No sign-up, no waiting: type your numbers and the answer updates as you type. Built around the HEC 4.0 grade scale and the official MDCAT and ECAT aggregate formulas.</p>
+          <div class="tool-grid">
+            <a class="tool-card" href="#cgpa">
+              <div class="num">TOOL 01</div>
+              <h3>CGPA Calculator</h3>
+              <p>Combine all your semesters into one cumulative GPA on the 4.0 scale.</p>
+            </a>
+            <a class="tool-card" href="#gpa">
+              <div class="num">TOOL 02</div>
+              <h3>GPA Calculator</h3>
+              <p>Subject-by-subject GPA using the standard HEC Pakistan grade points.</p>
+            </a>
+            <a class="tool-card" href="#percentage">
+              <div class="num">TOOL 03</div>
+              <h3>Marks Percentage</h3>
+              <p>Turn obtained / total marks into a percentage and board grade.</p>
+            </a>
+            <a class="tool-card" href="#aggregate">
+              <div class="num">TOOL 04</div>
+              <h3>Aggregate Calculator</h3>
+              <p>MDCAT and ECAT merit aggregate from matric, inter and test marks.</p>
+            </a>
+            <a class="tool-card" href="#converter">
+              <div class="num">TOOL 05</div>
+              <h3>Percentage ⇄ CGPA</h3>
+              <p>Convert between percentage and CGPA in both directions.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+      <!-- ================= CGPA ================= -->
+      <section class="tool" id="cgpa">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>CGPA Calculator</h2>
+            <p>Enter the GPA and credit hours of each semester. Your cumulative GPA is weighted by credit hours, so a semester with more credits counts more — exactly how universities calculate it.</p>
+          </div>
+          <div class="calc">
+            <div class="rows" id="cgpaRows"></div>
+            <button class="btn btn-add" id="cgpaAdd" type="button">+ Add semester</button>
+            <div class="result" aria-live="polite">
+              <div>
+                <div class="lbl">Your CGPA</div>
+                <div class="big" id="cgpaValue">—</div>
+              </div>
+              <div>
+                <div class="lbl">Total credit hours</div>
+                <div class="big" id="cgpaCredits" style="font-size:1.5rem;">—</div>
+              </div>
+              <div class="sub" id="cgpaNote">Add at least one semester with a GPA and credit hours.</div>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h3>How CGPA is calculated</h3>
+            <p>CGPA (Cumulative Grade Point Average) is not a simple average of your semester GPAs. Each semester is weighted by its credit hours:</p>
+            <div class="formula">CGPA = Σ (Semester GPA × Credit Hours) ÷ Σ Credit Hours</div>
+            <div class="example">
+              <p><strong>Worked example.</strong> Semester 1: GPA 3.50 in 18 credit hours. Semester 2: GPA 3.80 in 15 credit hours.</p>
+              <p class="mono">(3.50 × 18 + 3.80 × 15) ÷ (18 + 15) = (63 + 57) ÷ 33 = 120 ÷ 33 = 3.64</p>
+              <p>A plain average would give 3.65 — close here, but the gap grows when credit hours differ a lot between semesters.</p>
+            </div>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>What is a good CGPA in Pakistan?</summary>
+              <p>Most universities require a minimum CGPA of 2.00 to stay enrolled and around 2.50–3.00 to graduate in good standing. A CGPA of 3.50 or above is generally considered strong, and many scholarships and merit lists look for 3.70+. Always check your own university's regulations, as thresholds vary.</p>
+            </details>
+            <details class="faq">
+              <summary>Can my CGPA go down if I improve later semesters?</summary>
+              <p>No — improvement only helps. But because CGPA is cumulative, a strong later semester moves the total less than students expect: by your final year, one semester is a small fraction of your total credit hours. The earlier you lift your GPA, the more it moves your CGPA.</p>
+            </details>
+            <details class="faq">
+              <summary>Does CGPA include failed or repeated courses?</summary>
+              <p>Policies differ by university. Many Pakistani universities replace the grade when you repeat a course, while others count both attempts. This calculator uses the semester GPAs you enter, so enter the GPA shown on your official transcript for each semester.</p>
+            </details>
+            <details class="faq">
+              <summary>How many credit hours is a typical semester?</summary>
+              <p>Under the HEC semester system, a full-time semester is usually 15–18 credit hours, and a four-year bachelor's degree totals roughly 124–136 credit hours. Your transcript shows the exact figure for each semester.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+      <!-- ================= GPA ================= -->
+      <section class="tool" id="gpa">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>GPA Calculator (HEC Grade Scale)</h2>
+            <p>Add each subject with its letter grade and credit hours. Grade points follow the standard HEC Pakistan scale used by most universities, shown in the table under the calculator.</p>
+          </div>
+          <div class="calc">
+            <div class="rows" id="gpaRows"></div>
+            <button class="btn btn-add" id="gpaAdd" type="button">+ Add subject</button>
+            <div class="result" aria-live="polite">
+              <div>
+                <div class="lbl">Semester GPA</div>
+                <div class="big" id="gpaValue">—</div>
+              </div>
+              <div>
+                <div class="lbl">Total credit hours</div>
+                <div class="big" id="gpaCredits" style="font-size:1.5rem;">—</div>
+              </div>
+              <div class="sub" id="gpaNote">Pick a grade and credit hours for at least one subject.</div>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h3>How GPA is calculated</h3>
+            <p>Every letter grade carries grade points. Multiply each subject's grade points by its credit hours, add everything up, and divide by the total credit hours:</p>
+            <div class="formula">GPA = Σ (Grade Points × Credit Hours) ÷ Σ Credit Hours</div>
+            <div class="example">
+              <p><strong>Worked example.</strong> Programming (A, 3 credits), Calculus (B+, 3 credits), English (A−, 2 credits).</p>
+              <p class="mono">(4.00×3 + 3.30×3 + 3.70×2) ÷ 8 = (12 + 9.9 + 7.4) ÷ 8 = 29.3 ÷ 8 = 3.66</p>
+            </div>
+            <h3>HEC grade points &amp; percentage equivalence</h3>
+            <p>This is the grade scale most Pakistani universities follow under the HEC semester system. Individual universities may shift the marks bands slightly, so treat this as the standard reference and confirm against your university's handbook.</p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Grade</th><th>Grade points</th><th>Marks % (typical band)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>A</td><td class="mono">4.00</td><td class="mono">85 – 100</td></tr>
+                  <tr><td>A−</td><td class="mono">3.70</td><td class="mono">80 – 84</td></tr>
+                  <tr><td>B+</td><td class="mono">3.30</td><td class="mono">75 – 79</td></tr>
+                  <tr><td>B</td><td class="mono">3.00</td><td class="mono">71 – 74</td></tr>
+                  <tr><td>B−</td><td class="mono">2.70</td><td class="mono">68 – 70</td></tr>
+                  <tr><td>C+</td><td class="mono">2.30</td><td class="mono">64 – 67</td></tr>
+                  <tr><td>C</td><td class="mono">2.00</td><td class="mono">61 – 63</td></tr>
+                  <tr><td>C−</td><td class="mono">1.70</td><td class="mono">58 – 60</td></tr>
+                  <tr><td>D+</td><td class="mono">1.30</td><td class="mono">54 – 57</td></tr>
+                  <tr><td>D</td><td class="mono">1.00</td><td class="mono">50 – 53</td></tr>
+                  <tr><td>F</td><td class="mono">0.00</td><td class="mono">Below 50</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>What GPA do I need to avoid probation?</summary>
+              <p>At most HEC-recognised universities, a semester GPA or CGPA below 2.00 puts a student on academic probation, and repeated probation can lead to dismissal. The exact rules are set by each university — check your student handbook for the official thresholds.</p>
+            </details>
+            <details class="faq">
+              <summary>Why does a 3-credit subject matter more than a 1-credit lab?</summary>
+              <p>Because GPA is credit-weighted. An A in a 3-credit theory course adds three times as many quality points as an A in a 1-credit lab. Protect your grades in high-credit subjects first.</p>
+            </details>
+            <details class="faq">
+              <summary>My university uses a different grade scale. What should I do?</summary>
+              <p>A few universities (for example, some with their own charters) use slightly different bands. The calculation method stays identical — only the grade points change. If your scale differs, convert each subject using your university's table first, then the weighting works the same way.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+      <!-- ================= PERCENTAGE ================= -->
+      <section class="tool" id="percentage">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>Marks Percentage Calculator</h2>
+            <p>Enter the marks you obtained and the total marks — for a single paper, a full board result, or anything in between — to get your percentage and the grade it falls in under the common Pakistani board bands.</p>
+          </div>
+          <div class="calc">
+            <div class="pair">
+              <div class="field">
+                <label for="pctObtained">Marks obtained</label>
+                <input id="pctObtained" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 945" />
+              </div>
+              <div class="field">
+                <label for="pctTotal">Total marks</label>
+                <input id="pctTotal" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1100" />
+              </div>
+            </div>
+            <div class="result" aria-live="polite">
+              <div>
+                <div class="lbl">Percentage</div>
+                <div class="big" id="pctValue">—</div>
+              </div>
+              <div>
+                <div class="lbl">Grade (board bands)</div>
+                <div class="big" id="pctGrade" style="font-size:1.5rem;">—</div>
+              </div>
+              <div class="sub" id="pctNote">Enter both marks to see your percentage.</div>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h3>How percentage is calculated</h3>
+            <div class="formula">Percentage = (Marks Obtained ÷ Total Marks) × 100</div>
+            <div class="example">
+              <p><strong>Worked example.</strong> 945 marks out of 1100 in Intermediate:</p>
+              <p class="mono">945 ÷ 1100 × 100 = 85.91% → Grade A+</p>
+            </div>
+            <h3>Common Pakistani board grade bands</h3>
+            <p>Boards of Intermediate and Secondary Education (BISE) across Pakistan commonly grade percentage results like this:</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Percentage</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">80% and above</td><td>A+</td></tr>
+                  <tr><td class="mono">70% – 79%</td><td>A</td></tr>
+                  <tr><td class="mono">60% – 69%</td><td>B</td></tr>
+                  <tr><td class="mono">50% – 59%</td><td>C</td></tr>
+                  <tr><td class="mono">40% – 49%</td><td>D</td></tr>
+                  <tr><td class="mono">33% – 39%</td><td>E</td></tr>
+                  <tr><td class="mono">Below 33%</td><td>Fail</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Exact bands can differ slightly between boards and between matric and intermediate, so use your board's official gazette for the final word.</p>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>What percentage is a first division?</summary>
+              <p>In the Pakistani board system, 60% and above is first division, 45%–59% is second division, and 33%–44% is third division. Universities and employers still commonly ask for division on application forms.</p>
+            </details>
+            <details class="faq">
+              <summary>How many marks do I need for 90%?</summary>
+              <p>Multiply the total marks by 0.90. For a total of 1100, that is 990 marks. For 85%, multiply by 0.85 (935 out of 1100). This calculator works the other way — but the same maths applies in reverse.</p>
+            </details>
+            <details class="faq">
+              <summary>Does percentage include practical marks?</summary>
+              <p>Yes, if they are part of your total. Use the grand total printed on your result card — it already includes practicals and any grace marks awarded by the board.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+      <!-- ================= AGGREGATE ================= -->
+      <section class="tool" id="aggregate">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>Aggregate Calculator — MDCAT &amp; ECAT</h2>
+            <p>Merit for medical and engineering admissions is decided by a weighted aggregate of your matric, intermediate and entry-test marks. Pick your test, enter your marks, and see the full breakdown of how each part contributes.</p>
+          </div>
+          <div class="calc">
+            <div class="tabs" role="tablist" aria-label="Entry test">
+              <button class="tab" role="tab" id="tabMdcat" aria-selected="true" type="button">MDCAT</button>
+              <button class="tab" role="tab" id="tabEcat" aria-selected="false" type="button">ECAT</button>
+            </div>
+            <div class="rows">
+              <div class="row row-agg">
+                <div class="field">
+                  <label for="aggMatricObt">Matric — obtained</label>
+                  <input id="aggMatricObt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 980" />
+                </div>
+                <div class="field">
+                  <label for="aggMatricTot">Matric — total</label>
+                  <input id="aggMatricTot" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1100" />
+                </div>
+              </div>
+              <div class="row row-agg">
+                <div class="field">
+                  <label for="aggInterObt">Intermediate — obtained</label>
+                  <input id="aggInterObt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 950" />
+                </div>
+                <div class="field">
+                  <label for="aggInterTot">Intermediate — total</label>
+                  <input id="aggInterTot" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1100" />
+                </div>
+              </div>
+              <div class="row row-agg">
+                <div class="field">
+                  <label for="aggTestObt" id="aggTestObtLbl">MDCAT score</label>
+                  <input id="aggTestObt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 180" />
+                </div>
+                <div class="field">
+                  <label for="aggTestTot" id="aggTestTotLbl">MDCAT total</label>
+                  <input id="aggTestTot" type="number" inputmode="decimal" min="0" step="any" value="200" />
+                </div>
+              </div>
+            </div>
+            <div class="result" aria-live="polite">
+              <div>
+                <div class="lbl">Your aggregate</div>
+                <div class="big" id="aggValue">—</div>
+              </div>
+              <div class="breakdown" id="aggBreakdown" hidden>
+                <div><span>Matric contribution</span><span class="mono" id="aggBdMatric">—</span></div>
+                <div><span>Intermediate contribution</span><span class="mono" id="aggBdInter">—</span></div>
+                <div><span><span id="aggBdTestName">MDCAT</span> contribution</span><span class="mono" id="aggBdTest">—</span></div>
+              </div>
+              <div class="sub" id="aggNote">Fill in all three results to see your aggregate.</div>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h3>The formulas</h3>
+            <p><strong>MDCAT aggregate</strong> (used for MBBS/BDS admissions under the national policy):</p>
+            <div class="formula">Aggregate = Matric % × 10% + Intermediate % × 40% + MDCAT % × 50%</div>
+            <p><strong>ECAT aggregate</strong> (UET engineering admissions):</p>
+            <div class="formula">Aggregate = Matric % × 17% + Intermediate % × 50% + ECAT % × 33%</div>
+            <div class="example">
+              <p><strong>Worked MDCAT example.</strong> Matric 980/1100 (89.09%), Intermediate 950/1100 (86.36%), MDCAT 180/200 (90%).</p>
+              <p class="mono">89.09 × 0.10 + 86.36 × 0.40 + 90 × 0.50 = 8.91 + 34.55 + 45.00 = 88.45%</p>
+              <p>Notice the MDCAT alone is worth half the aggregate — one extra MDCAT mark moves your merit more than several board marks.</p>
+            </div>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>What aggregate do I need for a public-sector medical college?</summary>
+              <p>It changes every year with the applicant pool and seat numbers, and closing merits are published by each province's admitting university after admissions close. Rather than chasing a rumoured number, compare your aggregate against last year's official closing merit lists for the colleges you are applying to.</p>
+            </details>
+            <details class="faq">
+              <summary>I repeated Intermediate to improve marks. Which result counts?</summary>
+              <p>Admitting universities generally use your improved (latest) Intermediate result for the aggregate, but rules are set in each year's admission policy. Check the current policy of the admitting university — UHS for Punjab medical admissions, for example — before relying on either figure.</p>
+            </details>
+            <details class="faq">
+              <summary>Does the MDCAT formula apply to private medical colleges too?</summary>
+              <p>Private colleges in Pakistan admit from the same national/provincial merit framework built on this aggregate, though their closing aggregates are usually lower than public-sector colleges because of fee differences. The formula itself is the same.</p>
+            </details>
+            <details class="faq">
+              <summary>What is the ECAT out of?</summary>
+              <p>The UET ECAT is marked out of 400. The field above defaults to 400 when you switch to ECAT — change it if your test's total differs.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+      <!-- ================= CONVERTER ================= -->
+      <section class="tool" id="converter">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>Percentage ⇄ CGPA Converter</h2>
+            <p>Type in either box and the other updates instantly, using the standard conversion most commonly used in Pakistan. Application forms for jobs, scholarships and foreign universities ask for one or the other — now you can give both.</p>
+          </div>
+          <div class="calc">
+            <div class="pair">
+              <div class="field">
+                <label for="convPct">Percentage (%)</label>
+                <input id="convPct" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 85" />
+              </div>
+              <div class="field">
+                <label for="convCgpa">CGPA (out of 4.0)</label>
+                <input id="convCgpa" type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="e.g. 3.58" />
+              </div>
+            </div>
+            <p class="swap-note" id="convNote">Using the standard formula: CGPA = Percentage ÷ 9.5</p>
+          </div>
+
+          <div class="guide">
+            <h3>How the conversion works</h3>
+            <div class="formula">CGPA = Percentage ÷ 9.5 &nbsp;&nbsp;|&nbsp;&nbsp; Percentage = CGPA × 9.5</div>
+            <div class="example">
+              <p><strong>Worked example.</strong> A percentage of 85% converts to:</p>
+              <p class="mono">85 ÷ 9.5 = 8.95 (on a 10-point scale) → 8.95 × 4 ÷ 10 = 3.58 CGPA on the 4.0 scale</p>
+              <p>And back again: 3.58 CGPA is 8.95 on the 10-point scale (3.58 × 10 ÷ 4), and 8.95 × 9.5 = 85.0%. Both directions use the same 9.5 factor, so converting there and back always returns your starting number.</p>
+            </div>
+            <h3>Quick reference</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Percentage</th><th>CGPA (4.0)</th><th>Percentage</th><th>CGPA (4.0)</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">95%</td><td class="mono">4.00</td><td class="mono">75%</td><td class="mono">3.16</td></tr>
+                  <tr><td class="mono">90%</td><td class="mono">3.79</td><td class="mono">70%</td><td class="mono">2.95</td></tr>
+                  <tr><td class="mono">85%</td><td class="mono">3.58</td><td class="mono">65%</td><td class="mono">2.74</td></tr>
+                  <tr><td class="mono">80%</td><td class="mono">3.37</td><td class="mono">60%</td><td class="mono">2.53</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>Is the ÷ 9.5 formula official?</summary>
+              <p>It is the most widely used standard conversion (popularised by CBSE and adopted by many institutions and employers in the region), but it is not universal. Some Pakistani universities publish their own CGPA-to-percentage equivalence — the HEC grade band table in the GPA section above is one example. If a form or university gives you an official conversion, use theirs; otherwise, this is the accepted standard.</p>
+            </details>
+            <details class="faq">
+              <summary>Why does 100% not convert to 4.00?</summary>
+              <p>On the strict 9.5 formula, a CGPA of 4.00 corresponds to 95%. Marks above 95% still convert to 4.00 — this converter caps the result at 4.00, since no CGPA can exceed the scale maximum.</p>
+            </details>
+            <details class="faq">
+              <summary>Should I convert my CGPA for a foreign university application?</summary>
+              <p>Only if the university explicitly asks you to. Most foreign universities prefer your CGPA exactly as printed on your transcript and apply their own evaluation. Converting when not asked can actually hurt your application if their scale differs.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>StudentCalc PK</strong> — free calculators for Pakistani students: CGPA, GPA, marks percentage, MDCAT &amp; ECAT aggregate, and percentage–CGPA conversion.</p>
+        <p>Results are estimates based on the standard formulas shown with each tool. Universities, boards and admitting bodies publish their own official figures — always confirm important decisions against the official source.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var num = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
+        var fmt = function (n, d) { return n.toFixed(d == null ? 2 : d); };
+
+        /* ---------- CGPA ---------- */
+        var cgpaRows = $("cgpaRows");
+        function cgpaRow() {
+          var row = document.createElement("div");
+          row.className = "row row-cgpa";
+          row.innerHTML =
+            '<div class="field"><label>Semester GPA (0–4.0)</label><input type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="e.g. 3.50" data-r="gpa"></div>' +
+            '<div class="field"><label>Credit hours</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 18" data-r="cr"></div>' +
+            '<button class="btn btn-remove" type="button" aria-label="Remove semester">×</button>';
+          row.querySelector(".btn-remove").addEventListener("click", function () { row.remove(); calcCgpa(); });
+          row.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calcCgpa); });
+          return row;
+        }
+        function calcCgpa() {
+          var wsum = 0, csum = 0, any = false;
+          cgpaRows.querySelectorAll(".row").forEach(function (row) {
+            var g = num(row.querySelector('[data-r="gpa"]').value);
+            var c = num(row.querySelector('[data-r="cr"]').value);
+            if (g != null && c != null && c > 0) { wsum += g * c; csum += c; any = true; }
+          });
+          if (any && csum > 0) {
+            var cgpa = wsum / csum;
+            $("cgpaValue").textContent = fmt(cgpa);
+            $("cgpaCredits").textContent = fmt(csum, csum % 1 === 0 ? 0 : 1);
+            var band = cgpa >= 3.7 ? "Excellent — distinction territory at most universities." :
+                       cgpa >= 3.3 ? "Strong — comfortably above the good-standing line." :
+                       cgpa >= 3.0 ? "Good standing — a solid, safe CGPA." :
+                       cgpa >= 2.5 ? "Satisfactory — push the next semester to build a buffer." :
+                       cgpa >= 2.0 ? "Above the minimum 2.00 line, but with little margin." :
+                                     "Below the 2.00 minimum most universities require — check your university's probation rules.";
+            $("cgpaNote").textContent = band;
+          } else {
+            $("cgpaValue").textContent = "—";
+            $("cgpaCredits").textContent = "—";
+            $("cgpaNote").textContent = "Add at least one semester with a GPA and credit hours.";
+          }
+        }
+        $("cgpaAdd").addEventListener("click", function () { cgpaRows.appendChild(cgpaRow()); });
+        cgpaRows.appendChild(cgpaRow()); cgpaRows.appendChild(cgpaRow()); cgpaRows.appendChild(cgpaRow());
+        calcCgpa();
+
+        /* ---------- GPA ---------- */
+        var GRADE_POINTS = { "A": 4.00, "A-": 3.70, "B+": 3.30, "B": 3.00, "B-": 2.70, "C+": 2.30, "C": 2.00, "C-": 1.70, "D+": 1.30, "D": 1.00, "F": 0.00 };
+        var gpaRows = $("gpaRows");
+        function gpaRow() {
+          var row = document.createElement("div");
+          row.className = "row row-gpa";
+          var opts = Object.keys(GRADE_POINTS).map(function (g) {
+            return '<option value="' + g + '">' + g.replace("-", "−") + " (" + GRADE_POINTS[g].toFixed(2) + ")</option>";
+          }).join("");
+          row.innerHTML =
+            '<div class="field field-name"><label>Subject (optional)</label><input type="text" placeholder="e.g. Programming" data-r="name"></div>' +
+            '<div class="field"><label>Grade</label><select data-r="grade">' + opts + '</select></div>' +
+            '<div class="field"><label>Credits</label><input type="number" inputmode="decimal" min="0" step="any" value="3" data-r="cr"></div>' +
+            '<button class="btn btn-remove" type="button" aria-label="Remove subject">×</button>';
+          row.querySelector(".btn-remove").addEventListener("click", function () { row.remove(); calcGpa(); });
+          row.querySelectorAll("input, select").forEach(function (i) { i.addEventListener("input", calcGpa); i.addEventListener("change", calcGpa); });
+          return row;
+        }
+        function calcGpa() {
+          var wsum = 0, csum = 0, any = false;
+          gpaRows.querySelectorAll(".row").forEach(function (row) {
+            var g = GRADE_POINTS[row.querySelector('[data-r="grade"]').value];
+            var c = num(row.querySelector('[data-r="cr"]').value);
+            if (g != null && c != null && c > 0) { wsum += g * c; csum += c; any = true; }
+          });
+          if (any && csum > 0) {
+            var gpa = wsum / csum;
+            $("gpaValue").textContent = fmt(gpa);
+            $("gpaCredits").textContent = fmt(csum, csum % 1 === 0 ? 0 : 1);
+            $("gpaNote").textContent = gpa >= 2.0 ? "Above the 2.00 good-standing minimum used by most universities." : "Below 2.00 — most universities place students on probation at this level.";
+          } else {
+            $("gpaValue").textContent = "—";
+            $("gpaCredits").textContent = "—";
+            $("gpaNote").textContent = "Pick a grade and credit hours for at least one subject.";
+          }
+        }
+        $("gpaAdd").addEventListener("click", function () { gpaRows.appendChild(gpaRow()); calcGpa(); });
+        for (var i = 0; i < 4; i++) gpaRows.appendChild(gpaRow());
+        calcGpa();
+
+        /* ---------- Percentage ---------- */
+        function boardGrade(p) {
+          if (p >= 80) return "A+";
+          if (p >= 70) return "A";
+          if (p >= 60) return "B";
+          if (p >= 50) return "C";
+          if (p >= 40) return "D";
+          if (p >= 33) return "E";
+          return "Fail";
+        }
+        function calcPct() {
+          var o = num($("pctObtained").value), t = num($("pctTotal").value);
+          if (o != null && t != null && t > 0) {
+            if (o > t) {
+              $("pctValue").textContent = "—"; $("pctGrade").textContent = "—";
+              $("pctNote").innerHTML = '<span class="err">Obtained marks cannot be more than total marks.</span>';
+              return;
+            }
+            var p = o / t * 100;
+            $("pctValue").textContent = fmt(p) + "%";
+            $("pctGrade").textContent = boardGrade(p);
+            var div = p >= 60 ? "First division (60%+)" : p >= 45 ? "Second division (45–59%)" : p >= 33 ? "Third division (33–44%)" : "Below the 33% pass mark";
+            $("pctNote").textContent = div + " under the common board bands.";
+          } else {
+            $("pctValue").textContent = "—"; $("pctGrade").textContent = "—";
+            $("pctNote").textContent = "Enter both marks to see your percentage.";
+          }
+        }
+        $("pctObtained").addEventListener("input", calcPct);
+        $("pctTotal").addEventListener("input", calcPct);
+
+        /* ---------- Aggregate ---------- */
+        var aggMode = "mdcat";
+        var AGG = {
+          mdcat: { name: "MDCAT", w: [0.10, 0.40, 0.50], testTotal: 200 },
+          ecat:  { name: "ECAT",  w: [0.17, 0.50, 0.33], testTotal: 400 }
+        };
+        function setAggMode(mode) {
+          aggMode = mode;
+          $("tabMdcat").setAttribute("aria-selected", mode === "mdcat" ? "true" : "false");
+          $("tabEcat").setAttribute("aria-selected", mode === "ecat" ? "true" : "false");
+          var cfg = AGG[mode];
+          $("aggTestObtLbl").textContent = cfg.name + " score";
+          $("aggTestTotLbl").textContent = cfg.name + " total";
+          $("aggTestTot").value = cfg.testTotal;
+          $("aggBdTestName").textContent = cfg.name;
+          calcAgg();
+        }
+        function part(obt, tot) {
+          var o = num(obt), t = num(tot);
+          if (o == null || t == null || t <= 0 || o > t) return null;
+          return o / t * 100;
+        }
+        function calcAgg() {
+          var cfg = AGG[aggMode];
+          var m = part($("aggMatricObt").value, $("aggMatricTot").value);
+          var i = part($("aggInterObt").value, $("aggInterTot").value);
+          var t = part($("aggTestObt").value, $("aggTestTot").value);
+          if (m != null && i != null && t != null) {
+            var cm = m * cfg.w[0], ci = i * cfg.w[1], ct = t * cfg.w[2];
+            $("aggValue").textContent = fmt(cm + ci + ct) + "%";
+            $("aggBdMatric").textContent = fmt(m) + "% × " + Math.round(cfg.w[0] * 100) + "% = " + fmt(cm);
+            $("aggBdInter").textContent = fmt(i) + "% × " + Math.round(cfg.w[1] * 100) + "% = " + fmt(ci);
+            $("aggBdTest").textContent = fmt(t) + "% × " + Math.round(cfg.w[2] * 100) + "% = " + fmt(ct);
+            $("aggBreakdown").hidden = false;
+            $("aggNote").textContent = cfg.name + " formula: Matric " + Math.round(cfg.w[0] * 100) + "% + Intermediate " + Math.round(cfg.w[1] * 100) + "% + " + cfg.name + " " + Math.round(cfg.w[2] * 100) + "%.";
+          } else {
+            $("aggValue").textContent = "—";
+            $("aggBreakdown").hidden = true;
+            $("aggNote").textContent = "Fill in all three results to see your aggregate. Check that obtained marks never exceed the total.";
+          }
+        }
+        $("tabMdcat").addEventListener("click", function () { setAggMode("mdcat"); });
+        $("tabEcat").addEventListener("click", function () { setAggMode("ecat"); });
+        ["aggMatricObt", "aggMatricTot", "aggInterObt", "aggInterTot", "aggTestObt", "aggTestTot"].forEach(function (id) {
+          $(id).addEventListener("input", calcAgg);
+        });
+        calcAgg();
+
+        /* ---------- Converter ---------- */
+        var convBusy = false;
+        $("convPct").addEventListener("input", function () {
+          if (convBusy) return; convBusy = true;
+          var p = num($("convPct").value);
+          if (p != null && p >= 0 && p <= 100) {
+            var c = (p / 9.5) * (4 / 10);
+            if (c > 4) c = 4;
+            $("convCgpa").value = fmt(c);
+            $("convNote").textContent = fmt(p) + "% ÷ 9.5, scaled to the 4.0 system = " + fmt(c) + " CGPA.";
+          } else if (p == null) {
+            $("convCgpa").value = "";
+            $("convNote").textContent = "Using the standard formula: CGPA = Percentage ÷ 9.5";
+          }
+          convBusy = false;
+        });
+        $("convCgpa").addEventListener("input", function () {
+          if (convBusy) return; convBusy = true;
+          var c = num($("convCgpa").value);
+          if (c != null && c >= 0 && c <= 4) {
+            var p = c * 9.5 * (10 / 4);
+            if (p > 100) p = 100;
+            $("convPct").value = fmt(p);
+            $("convNote").textContent = fmt(c) + " CGPA × 9.5, scaled from the 4.0 system = " + fmt(p) + "%.";
+          } else if (c == null) {
+            $("convPct").value = "";
+            $("convNote").textContent = "Using the standard formula: CGPA = Percentage ÷ 9.5";
+          }
+          convBusy = false;
+        });
+      })();
+    </script>
+  </body>
+</html>

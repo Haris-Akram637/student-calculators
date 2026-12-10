@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haris-akram637.github.io/student-calculators/sitemap.xml
