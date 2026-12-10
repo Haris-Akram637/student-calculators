@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="ECAT aggregate calculator 2026: Matric 17% + Intermediate 50% + ECAT 33%. Calculate your UET engineering merit aggregate with a full contribution breakdown." />
+    <meta name="google-site-verification" content="JkXN_n0AExw3pQzMD-BVV7hCMzWJOyfy3UOcF5wl420" />
+    <meta name="google-site-verification" content="GoABQ9OnqAB86e-MQUrazwYQFUzSe5I4j8i8mRB6wiE" />
+    <link rel="icon" href="data:," />
+    <title>ECAT Aggregate Calculator 2026 — UET Merit Formula</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #e9eef2;
+        --ink: #14202b;
+        --ink-soft: #43536a;
+        --line: #d3dce4;
+        --accent: #0b6e4f;
+        --accent-strong: #085c41;
+        --accent-soft: #e2f2ea;
+        --gold: #b07d10;
+        --gold-soft: #faf0d7;
+        --result-bg: #0e2a3f;
+        --result-ink: #ffffff;
+        --result-soft: #9fc3dd;
+        --danger: #b3261e;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(20,32,43,.06), 0 8px 24px rgba(20,32,43,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16202a;
+          --surface-2: #1d2a37;
+          --ink: #e8eef3;
+          --ink-soft: #a7b6c4;
+          --line: #2c3d4e;
+          --accent: #3ecf9b;
+          --accent-strong: #5edcae;
+          --accent-soft: #123528;
+          --gold: #e0aa3e;
+          --gold-soft: #33270e;
+          --result-bg: #0a1e30;
+          --result-ink: #ffffff;
+          --result-soft: #8fb8d4;
+          --danger: #f08a84;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", "Public Sans", sans-serif; line-height: 1.15; margin: 0; }
+      a { color: var(--accent-strong); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- top nav ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar .wrap { display: flex; align-items: center; gap: 14px; min-height: 56px; }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.02rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .topnav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+      .topnav::-webkit-scrollbar { display: none; }
+      .topnav a {
+        color: var(--ink-soft); text-decoration: none; font-size: .9rem; font-weight: 600;
+        padding: 10px 11px; border-radius: 8px; white-space: nowrap;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: var(--ink); background: var(--surface-2); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero h1 { font-size: clamp(1.9rem, 5.2vw, 3rem); font-weight: 800; letter-spacing: -.02em; max-width: 16em; }
+      .hero h1 em { font-style: normal; color: var(--accent); }
+      .hero p { color: var(--ink-soft); font-size: 1.06rem; max-width: 38em; margin: 14px 0 0; }
+      .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 28px 0 6px; }
+      .tool-card {
+        display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+      }
+      .tool-card:hover, .tool-card:focus-visible { border-color: var(--accent); }
+      .tool-card .num { font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600; color: var(--accent); letter-spacing: .06em; }
+      .tool-card h3 { font-size: 1.05rem; font-weight: 700; margin: 8px 0 5px; }
+      .tool-card p { margin: 0; font-size: .88rem; color: var(--ink-soft); line-height: 1.45; }
+
+      /* ---------- ad slot ---------- */
+      .ad-slot {
+        margin: 30px auto; max-width: 1060px;
+        border: 1.5px dashed var(--line); border-radius: 10px;
+        min-height: 110px; display: flex; align-items: center; justify-content: center;
+        color: var(--ink-soft); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+        background: var(--surface);
+      }
+
+      /* ---------- tool sections ---------- */
+      section.tool { padding: 38px 0 6px; scroll-margin-top: 72px; }
+      .tool-head { max-width: 44em; }
+      .tool-head h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 800; letter-spacing: -.015em; }
+      .tool-head p { color: var(--ink-soft); margin: 10px 0 0; }
+      .calc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-top: 20px;
+      }
+      .rows { display: flex; flex-direction: column; gap: 10px; }
+      .row {
+        display: grid; gap: 8px; align-items: end;
+        background: var(--surface-2); border-radius: 10px; padding: 12px;
+      }
+      .row-cgpa { grid-template-columns: 1fr 1fr auto; }
+      .row-gpa  { grid-template-columns: 1.3fr 1fr .8fr auto; }
+      .row-agg  { grid-template-columns: 1fr 1fr; }
+      .field label { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px; }
+      .field input, .field select {
+        width: 100%; padding: 9px 11px; font: inherit; font-size: 1rem;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+      }
+      .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 9px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        padding: 10px 16px; min-height: 44px;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .btn-add { margin-top: 12px; color: var(--accent-strong); border-color: var(--accent); background: var(--accent-soft); }
+      .btn-remove {
+        min-height: 44px; min-width: 44px; padding: 0; font-size: 1.15rem; line-height: 1;
+        color: var(--danger); display: inline-flex; align-items: center; justify-content: center;
+      }
+      .result {
+        margin-top: 18px; background: var(--result-bg); color: var(--result-ink);
+        border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center;
+      }
+      .result .big { font-family: "IBM Plex Mono", monospace; font-size: 2.3rem; font-weight: 600; line-height: 1; }
+      .result .lbl { font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--result-soft); margin-bottom: 6px; }
+      .result .sub { font-size: .92rem; color: var(--result-soft); }
+      .result .sub strong { color: var(--result-ink); }
+      .breakdown { width: 100%; border-top: 1px solid rgba(255,255,255,.16); padding-top: 12px; display: grid; gap: 6px; font-size: .94rem; }
+      .breakdown div { display: flex; justify-content: space-between; gap: 12px; }
+      .breakdown .mono { font-family: "IBM Plex Mono", monospace; }
+      .hint { font-size: .86rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--danger); font-weight: 600; }
+
+      /* tabs (aggregate) */
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tab {
+        font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
+        padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #06231a; } }
+
+      /* two-input layouts */
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .pair .field { background: var(--surface-2); border-radius: 10px; padding: 12px; }
+      .swap-note { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 4px 0 0; }
+
+      /* ---------- guide ---------- */
+      .guide { margin-top: 26px; max-width: 46em; }
+      .guide h3 { font-size: 1.18rem; font-weight: 700; margin: 26px 0 8px; }
+      .guide h3:first-child { margin-top: 0; }
+      .guide p, .guide li { color: var(--ink-soft); }
+      .guide p { margin: 0 0 10px; }
+      .guide ul { margin: 0 0 10px; padding-left: 20px; }
+      .guide li { margin-bottom: 4px; }
+      .formula {
+        font-family: "IBM Plex Mono", monospace; font-size: .95rem;
+        background: var(--accent-soft); color: var(--ink);
+        border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; overflow-x: auto; white-space: nowrap;
+      }
+      .example {
+        background: var(--gold-soft); border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px;
+      }
+      .example p { color: var(--ink); margin: 0 0 6px; }
+      .example p:last-child { margin-bottom: 0; }
+      .example .mono { font-family: "IBM Plex Mono", monospace; font-size: .92rem; }
+      details.faq { border-top: 1px solid var(--line); }
+      details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+      details.faq summary { cursor: pointer; font-weight: 600; padding: 13px 2px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); font-weight: 700; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { padding: 0 2px 14px; margin: 0; }
+
+      /* ---------- tables ---------- */
+      .table-scroll { overflow-x: auto; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 10px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface); }
+      th, td { padding: 9px 13px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      th { background: var(--surface-2); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+      tr:last-child td { border-bottom: none; }
+      td.mono, th.mono { font-family: "IBM Plex Mono", monospace; }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--surface); }
+      footer .wrap { padding-top: 24px; padding-bottom: 30px; color: var(--ink-soft); font-size: .9rem; }
+      footer p { margin: 0 0 8px; max-width: 46em; }
+
+      @media (max-width: 620px) {
+        .row-gpa { grid-template-columns: 1fr 1fr auto; }
+        .row-gpa .field-name { grid-column: 1 / -1; }
+        .pair { grid-template-columns: 1fr; }
+        .calc { padding: 16px; }
+        .result .big { font-size: 1.9rem; }
+        .brand { font-size: .95rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="index.html">Student<span>Calc</span> PK</a>
+        <nav class="topnav" aria-label="Calculators">
+          <a href="cgpa-calculator.html">CGPA</a>
+          <a href="gpa-calculator.html">GPA</a>
+          <a href="percentage-calculator.html">Percentage</a>
+          <a href="mdcat-aggregate-calculator.html">MDCAT</a>
+          <a href="ecat-aggregate-calculator.html">ECAT</a>
+          <a href="percentage-to-cgpa.html">Converter</a>
+          <a href="attendance-calculator.html">Attendance</a>
+          <a href="gpa-target-planner.html">Planner</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="tool" id="aggregate">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>ECAT Aggregate Calculator</h2>
+            <p>Merit for medical and engineering admissions is decided by a weighted aggregate of your matric, intermediate and entry-test marks. Enter your marks and see the full breakdown of how each part contributes to your UET engineering merit aggregate.</p>
+          </div>
+          <div class="calc">
+            <div class="tabs" role="tablist" aria-label="Entry test">
+              <button class="tab" role="tab" id="tabEcat" aria-selected="false" type="button">ECAT</button>
+            </div>
+            <div class="rows">
+              <div class="row row-agg">
+                <div class="field">
+                  <label for="aggMatricObt">Matric — obtained</label>
+                  <input id="aggMatricObt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 980" />
+                </div>
+                <div class="field">
+                  <label for="aggMatricTot">Matric — total</label>
+                  <input id="aggMatricTot" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1100" />
+                </div>
+              </div>
+              <div class="row row-agg">
+                <div class="field">
+                  <label for="aggInterObt">Intermediate — obtained</label>
+                  <input id="aggInterObt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 950" />
+                </div>
+                <div class="field">
+                  <label for="aggInterTot">Intermediate — total</label>
+                  <input id="aggInterTot" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1100" />
+                </div>
+              </div>
+              <div class="row row-agg">
+                <div class="field">
+                  <label for="aggTestObt" id="aggTestObtLbl">MDCAT score</label>
+                  <input id="aggTestObt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 300" />
+                </div>
+                <div class="field">
+                  <label for="aggTestTot" id="aggTestTotLbl">MDCAT total</label>
+                  <input id="aggTestTot" type="number" inputmode="decimal" min="0" step="any" value="200" />
+                </div>
+              </div>
+            </div>
+            <div class="result" aria-live="polite">
+              <div>
+                <div class="lbl">Your aggregate</div>
+                <div class="big" id="aggValue">—</div>
+              </div>
+              <div class="breakdown" id="aggBreakdown" hidden>
+                <div><span>Matric contribution</span><span class="mono" id="aggBdMatric">—</span></div>
+                <div><span>Intermediate contribution</span><span class="mono" id="aggBdInter">—</span></div>
+                <div><span><span id="aggBdTestName">MDCAT</span> contribution</span><span class="mono" id="aggBdTest">—</span></div>
+              </div>
+              <div class="sub" id="aggNote">Fill in all three results to see your aggregate.</div>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h3>The formulas</h3>
+            <p><strong>MDCAT aggregate</strong> (used for MBBS/BDS admissions under the national policy):</p>
+            <div class="formula">Aggregate = Matric % × 10% + Intermediate % × 40% + MDCAT % × 50%</div>
+            <p><strong>ECAT aggregate</strong> (UET engineering admissions):</p>
+            <div class="formula">Aggregate = Matric % × 17% + Intermediate % × 50% + ECAT % × 33%</div>
+            <div class="example">
+              <p><strong>Worked MDCAT example.</strong> Matric 980/1100 (89.09%), Intermediate 950/1100 (86.36%), MDCAT 180/200 (90%).</p>
+              <p class="mono">89.09 × 0.10 + 86.36 × 0.40 + 90 × 0.50 = 8.91 + 34.55 + 45.00 = 88.45%</p>
+              <p>Notice the MDCAT alone is worth half the aggregate — one extra MDCAT mark moves your merit more than several board marks.</p>
+            </div>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>What aggregate do I need for a public-sector medical college?</summary>
+              <p>It changes every year with the applicant pool and seat numbers, and closing merits are published by each province's admitting university after admissions close. Rather than chasing a rumoured number, compare your aggregate against last year's official closing merit lists for the colleges you are applying to.</p>
+            </details>
+            <details class="faq">
+              <summary>I repeated Intermediate to improve marks. Which result counts?</summary>
+              <p>Admitting universities generally use your improved (latest) Intermediate result for the aggregate, but rules are set in each year's admission policy. Check the current policy of the admitting university — UHS for Punjab medical admissions, for example — before relying on either figure.</p>
+            </details>
+            <details class="faq">
+              <summary>Does the MDCAT formula apply to private medical colleges too?</summary>
+              <p>Private colleges in Pakistan admit from the same national/provincial merit framework built on this aggregate, though their closing aggregates are usually lower than public-sector colleges because of fee differences. The formula itself is the same.</p>
+            </details>
+            <details class="faq">
+              <summary>What is the ECAT out of?</summary>
+              <p>The UET ECAT is marked out of 400. The field above defaults to 400 when you switch to ECAT — change it if your test's total differs.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>StudentCalc PK</strong> — free calculators for Pakistani students: CGPA, GPA, marks percentage, MDCAT &amp; ECAT aggregate, and percentage–CGPA conversion.</p>
+        <p>All tools: <a href="https://haris-akram637.github.io/student-calculators/">Student Calculators hub</a> · <a href="cgpa-calculator.html">CGPA</a> · <a href="gpa-calculator.html">GPA</a> · <a href="percentage-calculator.html">Percentage</a> · <a href="mdcat-aggregate-calculator.html">MDCAT Aggregate</a> · <a href="ecat-aggregate-calculator.html">ECAT Aggregate</a> · <a href="percentage-to-cgpa.html">% ⇄ CGPA</a> · <a href="attendance-calculator.html">Attendance</a> · <a href="gpa-target-planner.html">GPA Target Planner</a></p>
+        <p>Results are estimates based on the standard formulas shown with each tool. Universities, boards and admitting bodies publish their own official figures — always confirm important decisions against the official source.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var num = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
+        var fmt = function (n, d) { return n.toFixed(d == null ? 2 : d); };
+
+        /* ---------- Aggregate ---------- */
+        var aggMode = "mdcat";
+        var AGG = {
+          mdcat: { name: "MDCAT", w: [0.10, 0.40, 0.50], testTotal: 200 },
+          ecat:  { name: "ECAT",  w: [0.17, 0.50, 0.33], testTotal: 400 }
+        };
+        function setAggMode(mode) {
+          aggMode = mode;
+          var _tm = $("tabMdcat"); if (_tm) _tm.setAttribute("aria-selected", mode === "mdcat" ? "true" : "false");
+          var _te = $("tabEcat"); if (_te) _te.setAttribute("aria-selected", mode === "ecat" ? "true" : "false");
+          var cfg = AGG[mode];
+          $("aggTestObtLbl").textContent = cfg.name + " score";
+          $("aggTestTotLbl").textContent = cfg.name + " total";
+          $("aggTestTot").value = cfg.testTotal;
+          $("aggBdTestName").textContent = cfg.name;
+          calcAgg();
+        }
+        function part(obt, tot) {
+          var o = num(obt), t = num(tot);
+          if (o == null || t == null || t <= 0 || o > t) return null;
+          return o / t * 100;
+        }
+        function calcAgg() {
+          var cfg = AGG[aggMode];
+          var m = part($("aggMatricObt").value, $("aggMatricTot").value);
+          var i = part($("aggInterObt").value, $("aggInterTot").value);
+          var t = part($("aggTestObt").value, $("aggTestTot").value);
+          if (m != null && i != null && t != null) {
+            var cm = m * cfg.w[0], ci = i * cfg.w[1], ct = t * cfg.w[2];
+            $("aggValue").textContent = fmt(cm + ci + ct) + "%";
+            $("aggBdMatric").textContent = fmt(m) + "% × " + Math.round(cfg.w[0] * 100) + "% = " + fmt(cm);
+            $("aggBdInter").textContent = fmt(i) + "% × " + Math.round(cfg.w[1] * 100) + "% = " + fmt(ci);
+            $("aggBdTest").textContent = fmt(t) + "% × " + Math.round(cfg.w[2] * 100) + "% = " + fmt(ct);
+            $("aggBreakdown").hidden = false;
+            $("aggNote").textContent = cfg.name + " formula: Matric " + Math.round(cfg.w[0] * 100) + "% + Intermediate " + Math.round(cfg.w[1] * 100) + "% + " + cfg.name + " " + Math.round(cfg.w[2] * 100) + "%.";
+          } else {
+            $("aggValue").textContent = "—";
+            $("aggBreakdown").hidden = true;
+            $("aggNote").textContent = "Fill in all three results to see your aggregate. Check that obtained marks never exceed the total.";
+          }
+        }
+        if ($("tabMdcat")) $("tabMdcat").addEventListener("click", function () { setAggMode("mdcat"); });
+        if ($("tabEcat")) $("tabEcat").addEventListener("click", function () { setAggMode("ecat"); });
+        ["aggMatricObt", "aggMatricTot", "aggInterObt", "aggInterTot", "aggTestObt", "aggTestTot"].forEach(function (id) {
+          $(id).addEventListener("input", calcAgg);
+        });
+        calcAgg();
+
+        setAggMode("ecat");
+      })();
+    </script>
+  </body>
+</html>
