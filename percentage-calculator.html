@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Free marks percentage calculator: enter obtained and total marks to get your percentage and board grade band (A+, A, B…) for Pakistani board exams." />
+    <meta name="google-site-verification" content="JkXN_n0AExw3pQzMD-BVV7hCMzWJOyfy3UOcF5wl420" />
+    <meta name="google-site-verification" content="GoABQ9OnqAB86e-MQUrazwYQFUzSe5I4j8i8mRB6wiE" />
+    <link rel="icon" href="data:," />
+    <title>Marks Percentage Calculator — Board Exam Marks to Percentage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #e9eef2;
+        --ink: #14202b;
+        --ink-soft: #43536a;
+        --line: #d3dce4;
+        --accent: #0b6e4f;
+        --accent-strong: #085c41;
+        --accent-soft: #e2f2ea;
+        --gold: #b07d10;
+        --gold-soft: #faf0d7;
+        --result-bg: #0e2a3f;
+        --result-ink: #ffffff;
+        --result-soft: #9fc3dd;
+        --danger: #b3261e;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(20,32,43,.06), 0 8px 24px rgba(20,32,43,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16202a;
+          --surface-2: #1d2a37;
+          --ink: #e8eef3;
+          --ink-soft: #a7b6c4;
+          --line: #2c3d4e;
+          --accent: #3ecf9b;
+          --accent-strong: #5edcae;
+          --accent-soft: #123528;
+          --gold: #e0aa3e;
+          --gold-soft: #33270e;
+          --result-bg: #0a1e30;
+          --result-ink: #ffffff;
+          --result-soft: #8fb8d4;
+          --danger: #f08a84;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", "Public Sans", sans-serif; line-height: 1.15; margin: 0; }
+      a { color: var(--accent-strong); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- top nav ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar .wrap { display: flex; align-items: center; gap: 14px; min-height: 56px; }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.02rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .topnav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+      .topnav::-webkit-scrollbar { display: none; }
+      .topnav a {
+        color: var(--ink-soft); text-decoration: none; font-size: .9rem; font-weight: 600;
+        padding: 10px 11px; border-radius: 8px; white-space: nowrap;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: var(--ink); background: var(--surface-2); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero h1 { font-size: clamp(1.9rem, 5.2vw, 3rem); font-weight: 800; letter-spacing: -.02em; max-width: 16em; }
+      .hero h1 em { font-style: normal; color: var(--accent); }
+      .hero p { color: var(--ink-soft); font-size: 1.06rem; max-width: 38em; margin: 14px 0 0; }
+      .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 28px 0 6px; }
+      .tool-card {
+        display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+      }
+      .tool-card:hover, .tool-card:focus-visible { border-color: var(--accent); }
+      .tool-card .num { font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600; color: var(--accent); letter-spacing: .06em; }
+      .tool-card h3 { font-size: 1.05rem; font-weight: 700; margin: 8px 0 5px; }
+      .tool-card p { margin: 0; font-size: .88rem; color: var(--ink-soft); line-height: 1.45; }
+
+      /* ---------- ad slot ---------- */
+      .ad-slot {
+        margin: 30px auto; max-width: 1060px;
+        border: 1.5px dashed var(--line); border-radius: 10px;
+        min-height: 110px; display: flex; align-items: center; justify-content: center;
+        color: var(--ink-soft); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+        background: var(--surface);
+      }
+
+      /* ---------- tool sections ---------- */
+      section.tool { padding: 38px 0 6px; scroll-margin-top: 72px; }
+      .tool-head { max-width: 44em; }
+      .tool-head h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 800; letter-spacing: -.015em; }
+      .tool-head p { color: var(--ink-soft); margin: 10px 0 0; }
+      .calc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-top: 20px;
+      }
+      .rows { display: flex; flex-direction: column; gap: 10px; }
+      .row {
+        display: grid; gap: 8px; align-items: end;
+        background: var(--surface-2); border-radius: 10px; padding: 12px;
+      }
+      .row-cgpa { grid-template-columns: 1fr 1fr auto; }
+      .row-gpa  { grid-template-columns: 1.3fr 1fr .8fr auto; }
+      .row-agg  { grid-template-columns: 1fr 1fr; }
+      .field label { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px; }
+      .field input, .field select {
+        width: 100%; padding: 9px 11px; font: inherit; font-size: 1rem;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+      }
+      .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 9px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        padding: 10px 16px; min-height: 44px;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .btn-add { margin-top: 12px; color: var(--accent-strong); border-color: var(--accent); background: var(--accent-soft); }
+      .btn-remove {
+        min-height: 44px; min-width: 44px; padding: 0; font-size: 1.15rem; line-height: 1;
+        color: var(--danger); display: inline-flex; align-items: center; justify-content: center;
+      }
+      .result {
+        margin-top: 18px; background: var(--result-bg); color: var(--result-ink);
+        border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center;
+      }
+      .result .big { font-family: "IBM Plex Mono", monospace; font-size: 2.3rem; font-weight: 600; line-height: 1; }
+      .result .lbl { font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--result-soft); margin-bottom: 6px; }
+      .result .sub { font-size: .92rem; color: var(--result-soft); }
+      .result .sub strong { color: var(--result-ink); }
+      .breakdown { width: 100%; border-top: 1px solid rgba(255,255,255,.16); padding-top: 12px; display: grid; gap: 6px; font-size: .94rem; }
+      .breakdown div { display: flex; justify-content: space-between; gap: 12px; }
+      .breakdown .mono { font-family: "IBM Plex Mono", monospace; }
+      .hint { font-size: .86rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--danger); font-weight: 600; }
+
+      /* tabs (aggregate) */
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tab {
+        font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
+        padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #06231a; } }
+
+      /* two-input layouts */
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .pair .field { background: var(--surface-2); border-radius: 10px; padding: 12px; }
+      .swap-note { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 4px 0 0; }
+
+      /* ---------- guide ---------- */
+      .guide { margin-top: 26px; max-width: 46em; }
+      .guide h3 { font-size: 1.18rem; font-weight: 700; margin: 26px 0 8px; }
+      .guide h3:first-child { margin-top: 0; }
+      .guide p, .guide li { color: var(--ink-soft); }
+      .guide p { margin: 0 0 10px; }
+      .guide ul { margin: 0 0 10px; padding-left: 20px; }
+      .guide li { margin-bottom: 4px; }
+      .formula {
+        font-family: "IBM Plex Mono", monospace; font-size: .95rem;
+        background: var(--accent-soft); color: var(--ink);
+        border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; overflow-x: auto; white-space: nowrap;
+      }
+      .example {
+        background: var(--gold-soft); border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px;
+      }
+      .example p { color: var(--ink); margin: 0 0 6px; }
+      .example p:last-child { margin-bottom: 0; }
+      .example .mono { font-family: "IBM Plex Mono", monospace; font-size: .92rem; }
+      details.faq { border-top: 1px solid var(--line); }
+      details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+      details.faq summary { cursor: pointer; font-weight: 600; padding: 13px 2px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); font-weight: 700; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { padding: 0 2px 14px; margin: 0; }
+
+      /* ---------- tables ---------- */
+      .table-scroll { overflow-x: auto; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 10px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface); }
+      th, td { padding: 9px 13px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      th { background: var(--surface-2); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+      tr:last-child td { border-bottom: none; }
+      td.mono, th.mono { font-family: "IBM Plex Mono", monospace; }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--surface); }
+      footer .wrap { padding-top: 24px; padding-bottom: 30px; color: var(--ink-soft); font-size: .9rem; }
+      footer p { margin: 0 0 8px; max-width: 46em; }
+
+      @media (max-width: 620px) {
+        .row-gpa { grid-template-columns: 1fr 1fr auto; }
+        .row-gpa .field-name { grid-column: 1 / -1; }
+        .pair { grid-template-columns: 1fr; }
+        .calc { padding: 16px; }
+        .result .big { font-size: 1.9rem; }
+        .brand { font-size: .95rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="index.html">Student<span>Calc</span> PK</a>
+        <nav class="topnav" aria-label="Calculators">
+          <a href="cgpa-calculator.html">CGPA</a>
+          <a href="gpa-calculator.html">GPA</a>
+          <a href="percentage-calculator.html">Percentage</a>
+          <a href="mdcat-aggregate-calculator.html">MDCAT</a>
+          <a href="ecat-aggregate-calculator.html">ECAT</a>
+          <a href="percentage-to-cgpa.html">Converter</a>
+          <a href="attendance-calculator.html">Attendance</a>
+          <a href="gpa-target-planner.html">Planner</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="tool" id="percentage">
+        <div class="wrap">
+          <div class="tool-head">
+            <h2>Marks Percentage Calculator</h2>
+            <p>Enter the marks you obtained and the total marks — for a single paper, a full board result, or anything in between — to get your percentage and the grade it falls in under the common Pakistani board bands.</p>
+          </div>
+          <div class="calc">
+            <div class="pair">
+              <div class="field">
+                <label for="pctObtained">Marks obtained</label>
+                <input id="pctObtained" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 945" />
+              </div>
+              <div class="field">
+                <label for="pctTotal">Total marks</label>
+                <input id="pctTotal" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1100" />
+              </div>
+            </div>
+            <div class="result" aria-live="polite">
+              <div>
+                <div class="lbl">Percentage</div>
+                <div class="big" id="pctValue">—</div>
+              </div>
+              <div>
+                <div class="lbl">Grade (board bands)</div>
+                <div class="big" id="pctGrade" style="font-size:1.5rem;">—</div>
+              </div>
+              <div class="sub" id="pctNote">Enter both marks to see your percentage.</div>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h3>How percentage is calculated</h3>
+            <div class="formula">Percentage = (Marks Obtained ÷ Total Marks) × 100</div>
+            <div class="example">
+              <p><strong>Worked example.</strong> 945 marks out of 1100 in Intermediate:</p>
+              <p class="mono">945 ÷ 1100 × 100 = 85.91% → Grade A+</p>
+            </div>
+            <h3>Common Pakistani board grade bands</h3>
+            <p>Boards of Intermediate and Secondary Education (BISE) across Pakistan commonly grade percentage results like this:</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Percentage</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">80% and above</td><td>A+</td></tr>
+                  <tr><td class="mono">70% – 79%</td><td>A</td></tr>
+                  <tr><td class="mono">60% – 69%</td><td>B</td></tr>
+                  <tr><td class="mono">50% – 59%</td><td>C</td></tr>
+                  <tr><td class="mono">40% – 49%</td><td>D</td></tr>
+                  <tr><td class="mono">33% – 39%</td><td>E</td></tr>
+                  <tr><td class="mono">Below 33%</td><td>Fail</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Exact bands can differ slightly between boards and between matric and intermediate, so use your board's official gazette for the final word.</p>
+            <h3>FAQs</h3>
+            <details class="faq">
+              <summary>What percentage is a first division?</summary>
+              <p>In the Pakistani board system, 60% and above is first division, 45%–59% is second division, and 33%–44% is third division. Universities and employers still commonly ask for division on application forms.</p>
+            </details>
+            <details class="faq">
+              <summary>How many marks do I need for 90%?</summary>
+              <p>Multiply the total marks by 0.90. For a total of 1100, that is 990 marks. For 85%, multiply by 0.85 (935 out of 1100). This calculator works the other way — but the same maths applies in reverse.</p>
+            </details>
+            <details class="faq">
+              <summary>Does percentage include practical marks?</summary>
+              <p>Yes, if they are part of your total. Use the grand total printed on your result card — it already includes practicals and any grace marks awarded by the board.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="ad-slot" aria-hidden="true">Advertisement</div></div>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>StudentCalc PK</strong> — free calculators for Pakistani students: CGPA, GPA, marks percentage, MDCAT &amp; ECAT aggregate, and percentage–CGPA conversion.</p>
+        <p>All tools: <a href="https://haris-akram637.github.io/student-calculators/">Student Calculators hub</a> · <a href="cgpa-calculator.html">CGPA</a> · <a href="gpa-calculator.html">GPA</a> · <a href="percentage-calculator.html">Percentage</a> · <a href="mdcat-aggregate-calculator.html">MDCAT Aggregate</a> · <a href="ecat-aggregate-calculator.html">ECAT Aggregate</a> · <a href="percentage-to-cgpa.html">% ⇄ CGPA</a> · <a href="attendance-calculator.html">Attendance</a> · <a href="gpa-target-planner.html">GPA Target Planner</a></p>
+        <p>Results are estimates based on the standard formulas shown with each tool. Universities, boards and admitting bodies publish their own official figures — always confirm important decisions against the official source.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var num = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
+        var fmt = function (n, d) { return n.toFixed(d == null ? 2 : d); };
+
+        /* ---------- Percentage ---------- */
+        function boardGrade(p) {
+          if (p >= 80) return "A+";
+          if (p >= 70) return "A";
+          if (p >= 60) return "B";
+          if (p >= 50) return "C";
+          if (p >= 40) return "D";
+          if (p >= 33) return "E";
+          return "Fail";
+        }
+        function calcPct() {
+          var o = num($("pctObtained").value), t = num($("pctTotal").value);
+          if (o != null && t != null && t > 0) {
+            if (o > t) {
+              $("pctValue").textContent = "—"; $("pctGrade").textContent = "—";
+              $("pctNote").innerHTML = '<span class="err">Obtained marks cannot be more than total marks.</span>';
+              return;
+            }
+            var p = o / t * 100;
+            $("pctValue").textContent = fmt(p) + "%";
+            $("pctGrade").textContent = boardGrade(p);
+            var div = p >= 60 ? "First division (60%+)" : p >= 45 ? "Second division (45–59%)" : p >= 33 ? "Third division (33–44%)" : "Below the 33% pass mark";
+            $("pctNote").textContent = div + " under the common board bands.";
+          } else {
+            $("pctValue").textContent = "—"; $("pctGrade").textContent = "—";
+            $("pctNote").textContent = "Enter both marks to see your percentage.";
+          }
+        }
+        $("pctObtained").addEventListener("input", calcPct);
+        $("pctTotal").addEventListener("input", calcPct);
+
+      })();
+    </script>
+  </body>
+</html>
